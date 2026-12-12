@@ -39,7 +39,6 @@ jobs:
             "cmake;3.22.1"
 
       - name: Configure Telegram API
-        if: ${{ github.event.repository.private }}
         env:
           TG_API_ID: ${{ secrets.TELEGRAM_API_ID }}
           TG_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
@@ -88,3 +87,4 @@ jobs:
           name: Telegram-ID-Mod
           path: TMessagesProj_AppStandalone/build/outputs/apk/**/*.apk
           if-no-files-found: error
+          retention-days: 1
